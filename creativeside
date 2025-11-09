@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreativeSide | AI Automation & Virtual Assistant Agency</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic vectors -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Configuration for Dark Navy Background and Inter Font */
+        :root {
+            --color-dark-charcoal: #0a0a1a;
+            --color-neon-pink: #ec4899;
+            --color-neon-purple: #8b5cf6;
+            --color-neon-blue: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-charcoal);
+            color: #e5e7eb; /* Light Gray */
+            scroll-behavior: smooth;
+        }
+
+        /* Neon Gradient Text Class */
+        .neon-text {
+            background-image: linear-gradient(to right, var(--color-neon-pink), var(--color-neon-purple), var(--color-neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.4));
+        }
+
+        /* Neon Glow Button/Container Class */
+        .neon-glow {
+            box-shadow: 0 0 8px rgba(236, 72, 153, 0.6), 0 0 16px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease-in-out;
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.8), 0 0 20px rgba(139, 92, 246, 0.6);
+        }
+
+        /* Glowing Border effect */
+        .glowing-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(var(--color-dark-charcoal), var(--color-dark-charcoal)), 
+                              linear-gradient(to right, var(--color-neon-pink), var(--color-neon-blue));
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+        }
+        
+        /* Floating Chatbot Button Style */
+        #chatbot-toggle-button {
+            background-image: linear-gradient(to right, var(--color-neon-pink), var(--color-neon-purple));
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.8);
+            transition: transform 0.2s;
+        }
+        #chatbot-toggle-button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Custom scrollbar for better look on dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.6);
+            border-radius: 4px;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #ec4899; /* Neon Pink */
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-[#0a0a1a]/95 backdrop-blur-sm shadow-xl shadow-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <div class="flex items-center space-x-3">
+                <!-- Logo Mark (Updated with uploaded image) -->
+                <img src="uploaded:Screenshot 2025-10-22 062837.png-c8a19ab2-cbbf-4676-8bda-f29215cc8fb5" alt="CreativeSide Logo Mark" class="h-8 w-8 object-contain"/>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-wider text-white">CreativeSide</span>
+                    <span class="text-xs tracking-widest uppercase neon-text opacity-70">Create Your Imagination</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="text-white hover:text-white hover:neon-text transition duration-200">Who We Are</a>
+                <a href="#services" class="text-white hover:text-white hover:neon-text transition duration-200">Services</a>
+                <a href="#why-us" class="text-white hover:text-white hover:neon-text transition duration-200">Why Choose Us</a>
+                <a href="#contact" class="text-white hover:text-white hover:neon-text transition duration-200">Contact</a>
+                <a href="https://calendly.com/andilemnikina-consultant-call/30min" target="_blank" class="px-3 py-1 rounded-full text-sm font-semibold text-white bg-transparent border-2 border-white/50 hover:border-transparent neon-glow transition duration-300">
+                    Book Consultation
+                </a>
+            </nav>
+            
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a1a] shadow-xl pt-2 pb-4 space-y-2 px-4">
+            <a href="#about" class="block py-2 text-white hover:neon-text transition duration-200">Who We Are</a>
+            <a href="#services" class="block py-2 text-white hover:neon-text transition duration-200">Services</a>
+            <a href="#why-us" class="block py-2 text-white hover:neon-text transition duration-200">Why Choose Us</a>
+            <a href="#contact" class="block py-2 text-white hover:neon-text transition duration-200">Contact</a>
+            <a href="https://calendly.com/andilemnikina-consultant-call/30min" target="_blank" class="block mt-4 text-center px-4 py-2 rounded-lg text-sm font-semibold text-white bg-transparent border-2 border-white/50 hover:border-transparent neon-glow transition duration-300">
+                Book Consultation
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative overflow-hidden pt-24 pb-32 md:pt-40 md:pb-48 text-center">
+            <!-- Neon Glow Circle (Abstract background effect) -->
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-96 h-96 md:w-[600px] md:h-[600px] bg-gradient-to-br from-pink-500/20 via-purple-500/10 to-blue-500/20 rounded-full blur-3xl opacity-50 animate-pulse-slow"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-4">
+                <!-- Logo & Tagline -->
+                <div class="mb-6">
+                    <!-- Logo Mark (Updated with uploaded image) -->
+                    <div class="mx-auto h-20 w-20 md:h-28 md:w-28 mb-3 flex items-center justify-center">
+                        <img src="uploaded:Screenshot 2025-10-22 062837.png-c8a19ab2-cbbf-4676-8bda-f29215cc8fb5" alt="CreativeSide Logo Mark" class="w-full h-full object-contain"/>
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight neon-text mb-4">
+                        Create Your Imagination
+                    </h1>
+                </div>
+
+                <!-- Subtext -->
+                <p class="mt-4 text-xl md:text-2xl font-light text-gray-300 max-w-2xl mx-auto">
+                    Empowering your business with **Virtual Assistants and AI Automation** that save you time, boost productivity, and enhance growth.
+                </p>
+
+                <!-- Buttons -->
+                <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="https://calendly.com/andilemnikina-consultant-call/30min" target="_blank" class="px-8 py-3 rounded-xl text-lg font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 transition duration-300 neon-glow">
+                        📅 Book a Free Consultation
+                    </a>
+                    <a href="#contact" class="px-8 py-3 rounded-xl text-lg font-semibold text-gray-200 border-2 glowing-border hover:bg-white/10 transition duration-300">
+                        ✉️ Contact Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container for remaining sections -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+            <!-- 2. About Section -->
+            <section id="about" class="pt-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 neon-text">Who We Are</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="space-y-6">
+                        <p class="text-lg text-gray-300 leading-relaxed border-l-4 border-purple-500 pl-4">
+                            At CreativeSide, we merge **technology and human expertise** to help entrepreneurs and organizations focus on what truly matters — growth and innovation. Our solutions blend the reliability of skilled Virtual Assistants with the intelligence of automated systems.
+                        </p>
+                        <p class="text-md text-gray-400">
+                            We are committed to delivering tailored strategies that not only simplify your operations but also create sustainable, long-term efficiency, freeing up your valuable time.
+                        </p>
+                    </div>
+                    <!-- Visual Placeholder (Abstract/Futuristic) -->
+                    <div class="p-8 rounded-xl glowing-border bg-white/5 h-64 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-full h-full bg-gradient-to-br from-blue-600/10 via-purple-600/10 to-pink-600/10 opacity-70"></div>
+                        <!-- Abstract Icons -->
+                        <div class="relative z-10 space-y-4">
+                            <div class="flex space-x-8">
+                                <i data-lucide="robot" class="h-8 w-8 text-blue-400"></i>
+                                <i data-lucide="zap" class="h-8 w-8 text-pink-400 animate-pulse"></i>
+                            </div>
+                            <div class="flex space-x-8 ml-10">
+                                <i data-lucide="users" class="h-8 w-8 text-purple-400"></i>
+                                <i data-lucide="trending-up" class="h-8 w-8 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Our Services Section -->
+            <section id="services" class="pt-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 neon-text">Our Services & AI Tools</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 mb-16">
+                    <!-- Virtual Assistant Services Column -->
+                    <div class="p-8 rounded-xl glowing-border bg-white/5 space-y-6">
+                        <div class="flex items-center space-x-3 text-2xl font-semibold text-purple-400">
+                            <i data-lucide="briefcase" class="h-6 w-6"></i>
+                            <span>Virtual Assistant Services</span>
+                        </div>
+                        <p class="text-gray-400">Expert human support for your daily administrative and operational needs.</p>
+                        <ul class="space-y-3 text-lg">
+                            <li class="flex items-start"><i data-lucide="calendar" class="h-5 w-5 text-pink-500 mr-3 mt-1"></i> Calendar Management</li>
+                            <li class="flex items-start"><i data-lucide="message-square" class="h-5 w-5 text-pink-500 mr-3 mt-1"></i> Customer Support & Communication</li>
+                            <li class="flex items-start"><i data-lucide="search" class="h-5 w-5 text-pink-500 mr-3 mt-1"></i> Research & Data Collection</li>
+                            <li class="flex items-start"><i data-lucide="users" class="h-5 w-5 text-pink-500 mr-3 mt-1"></i> Social Media Management</li>
+                            <li class="flex items-start"><i data-lucide="file-text" class="h-5 w-5 text-pink-500 mr-3 mt-1"></i> Document Preparation & Organization</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- AI Automation Services Column -->
+                    <div class="p-8 rounded-xl glowing-border bg-white/5 space-y-6">
+                        <div class="flex items-center space-x-3 text-2xl font-semibold text-blue-400">
+                            <i data-lucide="cpu" class="h-6 w-6"></i>
+                            <span>AI Automation Services</span>
+                        </div>
+                        <p class="text-gray-400">Intelligent systems to streamline processes and maximize efficiency 24/7.</p>
+                        <ul class="space-y-3 text-lg">
+                            <li class="flex items-start"><i data-lucide="workflow" class="h-5 w-5 text-blue-500 mr-3 mt-1"></i> Workflow Automation</li>
+                            <li class="flex items-start"><i data-lucide="message-circle-code" class="h-5 w-5 text-blue-500 mr-3 mt-1"></i> Intelligent Chatbots (Website, WhatsApp, Instagram)</li>
+                            <li class="flex items-start"><i data-lucide="database" class="h-5 w-5 text-blue-500 mr-3 mt-1"></i> CRM Integration & Optimization</li>
+                            <li class="flex items-start"><i data-lucide="sliders" class="h-5 w-5 text-blue-500 mr-3 mt-1"></i> Process Analysis & Optimization</li>
+                            <li class="flex items-start"><i data-lucide="bar-chart-2" class="h-5 w-5 text-blue-500 mr-3 mt-1"></i> Data Analysis & Reporting</li>
+                            <li class="flex items-start"><i data-lucide="mail-check" class="h-5 w-5 text-blue-500 mr-3 mt-1"></i> Automated Marketing Campaigns</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- NEW: AI Content Strategist (Gemini Feature 2) -->
+                <div class="p-8 rounded-xl glowing-border bg-white/5 mt-16 mb-16">
+                    <h3 class="text-3xl font-bold mb-4 neon-text flex items-center">
+                        <i data-lucide="feather" class="h-7 w-7 text-pink-400 mr-2"></i>
+                        ✨ AI Content Strategist
+                    </h3>
+                    <p class="text-gray-400 mb-6">Need content ideas fast? Enter a keyword (e.g., 'financial planning' or 'vegan recipes'), and our AI will instantly generate 5 engaging topics for your blog or social media, demonstrating the efficiency a VA can provide.</p>
+
+                    <div class="md:flex space-y-4 md:space-y-0 md:space-x-4">
+                        <input type="text" id="content-input" placeholder="Enter a keyword or topic..." 
+                                  class="w-full md:w-1/2 px-4 py-3 rounded-lg bg-[#1a1a2e] border border-gray-700 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-white transition duration-200">
+                        
+                        <button id="generate-content-btn" class="w-full md:w-auto px-6 py-3 rounded-xl text-lg font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 transition duration-300 neon-glow flex items-center justify-center" disabled>
+                            <span id="content-btn-text">✨ Generate 5 Ideas</span>
+                            <div id="loading-content" class="hidden spinner ml-3"></div>
+                        </button>
+                    </div>
+
+                    <div id="content-result" class="mt-6 p-4 rounded-lg glowing-border bg-black/5 min-h-[5rem] text-gray-300 hidden">
+                        <p class="font-semibold text-white mb-2">Generated Content Ideas:</p>
+                    </div>
+                </div>
+
+
+                <!-- AI Automation Generator (Gemini Feature 1 - Moved below the new feature) -->
+                <div class="p-8 rounded-xl glowing-border bg-white/5">
+                    <h3 class="text-3xl font-bold mb-4 neon-text flex items-center">
+                        <i data-lucide="sparkles" class="h-7 w-7 text-blue-400 mr-2"></i>
+                        ✨ AI Solution Generator
+                    </h3>
+                    <p class="text-gray-400 mb-6">Describe a repetitive or time-consuming task in your business below, and our AI will suggest an automation workflow and estimate your time savings.</p>
+
+                    <div class="space-y-4">
+                        <textarea id="automation-input" rows="3" placeholder="Example: Every Friday, I manually download sales reports from Shopify, format them in Excel, and email the summary to my team." 
+                                  class="w-full px-4 py-3 rounded-lg bg-[#1a1a2e] border border-gray-700 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-white transition duration-200"></textarea>
+                        
+                        <button id="generate-automation-btn" class="px-6 py-3 rounded-xl text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition duration-300 neon-glow flex items-center justify-center" disabled>
+                            <span id="btn-text">✨ Generate Automation Idea</span>
+                            <div id="loading-automation" class="hidden spinner ml-3"></div>
+                        </button>
+
+                        <div id="automation-result" class="mt-6 p-4 rounded-lg glowing-border bg-black/5 min-h-[5rem] text-gray-300 hidden">
+                            <p class="font-semibold text-white mb-2">Automation Proposal:</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Why Choose CreativeSide -->
+            <section id="why-us" class="pt-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 neon-text">Why Choose CreativeSide</h2>
+                
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Card 1 -->
+                    <div class="p-6 rounded-xl border-t-4 border-pink-500 bg-white/5 hover:shadow-xl hover:shadow-pink-500/10 transition duration-300">
+                        <i data-lucide="check-circle" class="h-8 w-8 text-pink-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Reliable & Professional Team</h3>
+                        <p class="text-gray-400 text-sm">Our VAs and technicians are vetted professionals dedicated to excellence.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="p-6 rounded-xl border-t-4 border-purple-500 bg-white/5 hover:shadow-xl hover:shadow-purple-500/10 transition duration-300">
+                        <i data-lucide="gem" class="h-8 w-8 text-purple-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Seamless Tech + Human Support</h3>
+                        <p class="text-gray-400 text-sm">The perfect synergy of AI efficiency and human strategic oversight.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="p-6 rounded-xl border-t-4 border-blue-500 bg-white/5 hover:shadow-xl hover:shadow-blue-500/10 transition duration-300">
+                        <i data-lucide="layout-template" class="h-8 w-8 text-blue-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Customized Workflows</h3>
+                        <p class="text-gray-400 text-sm">Solutions are tailored specifically to your business's unique operational DNA.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="p-6 rounded-xl border-t-4 border-green-500 bg-white/5 hover:shadow-xl hover:shadow-green-500/10 transition duration-300">
+                        <i data-lucide="trending-up" class="h-8 w-8 text-green-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Affordable Packages</h3>
+                        <p class="text-gray-400 text-sm">High-value services designed to deliver ROI without breaking the bank.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Testimonials -->
+            <section id="testimonials" class="pt-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 neon-text">Client Testimonials</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-6 rounded-xl glowing-border bg-white/5">
+                        <i data-lucide="quote" class="h-6 w-6 text-pink-500 mb-4"></i>
+                        <p class="text-lg italic text-gray-200 mb-4">“CreativeSide helped us automate client communication and saved us hours weekly! The AI setup was incredibly smooth.”</p>
+                        <p class="font-semibold text-purple-400">- John D., Tech Startup CEO</p>
+                    </div>
+                    <div class="p-6 rounded-xl glowing-border bg-white/5">
+                        <i data-lucide="quote" class="h-6 w-6 text-purple-500 mb-4"></i>
+                        <p class="text-lg italic text-gray-200 mb-4">“Their virtual assistants are professional, fast, and proactive. It's like having an extra team member 24/7.”</p>
+                        <p class="font-semibold text-blue-400">- Sarah K., E-commerce Manager</p>
+                    </div>
+                    <div class="p-6 rounded-xl glowing-border bg-white/5 md:col-span-1">
+                        <i data-lucide="quote" class="h-6 w-6 text-blue-500 mb-4"></i>
+                        <p class="text-lg italic text-gray-200 mb-4">“The customized workflow analysis completely transformed our internal processes. Highly recommend CreativeSide for efficiency gains.”</p>
+                        <p class="font-semibold text-pink-400">- Michael B., Small Business Owner</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Call to Action (CTA Section) -->
+            <section id="cta" class="pt-16 text-center bg-white/5 p-12 rounded-xl glowing-border">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 neon-text">Let’s Create Your Imagination Together</h2>
+                <p class="text-xl text-gray-300 mb-10">Ready to simplify your operations and unlock new levels of productivity?</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="https://calendly.com/andilemnikina-consultant-call/30min" target="_blank" class="px-8 py-3 rounded-xl text-lg font-semibold text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 transition duration-300 neon-glow">
+                        📅 Book a Free Consultation
+                    </a>
+                    <a href="mailto:andilemnikina17@gmail.com" class="px-8 py-3 rounded-xl text-lg font-semibold text-gray-200 border-2 glowing-border hover:bg-white/10 transition duration-300">
+                        ✉️ Email Us: andilemnikina17@gmail.com
+                    </a>
+                </div>
+            </section>
+
+            <!-- 8. Contact Section -->
+            <section id="contact" class="pt-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 neon-text">Get in Touch</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Details -->
+                    <div class="space-y-8 p-6 rounded-xl glowing-border bg-white/5">
+                        <p class="text-lg text-gray-300">We're here to answer your questions and help you start your automation journey. Reach out through the form or directly via the details below.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="mail" class="h-6 w-6 text-pink-500"></i>
+                                <span class="text-lg text-white">Email: <a href="mailto:andilemnikina17@gmail.com" class="neon-text">andilemnikina17@gmail.com</a></span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="phone" class="h-6 w-6 text-purple-500"></i>
+                                <span class="text-lg text-white">Phone: 068 528 2060</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="linkedin" class="h-6 w-6 text-blue-500"></i>
+                                <span class="text-lg text-white">LinkedIn: <a href="https://www.linkedin.com/in/andilemnikina" target="_blank" class="neon-text">/in/andilemnikina</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="p-6 rounded-xl glowing-border bg-white/5">
+                         <!-- AI Message Assistant (Gemini Feature 3) -->
+                         <div class="mb-8 p-4 rounded-lg bg-white/10 border border-purple-500/30">
+                            <h4 class="text-xl font-semibold mb-3 text-purple-400 flex items-center">
+                                <i data-lucide="edit-3" class="h-5 w-5 mr-2"></i> ✨ AI Message Assistant
+                            </h4>
+                            <p class="text-sm text-gray-400 mb-3">Tell the AI your main goal for contacting us, and it will draft a professional message for the form below.</p>
+                            <div class="flex space-x-2 mb-3">
+                                <input type="text" id="goal-input" placeholder="e.g., I need help managing my social media accounts." 
+                                       class="flex-grow px-3 py-2 rounded-lg bg-[#1a1a2e] border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white text-sm">
+                                <button id="draft-message-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-purple-600 hover:bg-purple-700 transition duration-300 flex items-center justify-center" disabled>
+                                    <span id="draft-btn-text">Draft</span>
+                                    <div id="loading-draft" class="hidden spinner ml-2 h-4 w-4"></div>
+                                </button>
+                            </div>
+                            <div id="draft-result-container" class="hidden flex items-center justify-between mt-3 p-2 bg-purple-500/20 rounded-lg text-sm text-gray-200">
+                                <p id="draft-result" class="flex-grow"></p>
+                                <button id="copy-draft-btn" class="ml-2 text-xs text-white bg-purple-700 hover:bg-purple-800 p-1 rounded transition duration-200">Copy</button>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-200 mb-1">Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white transition duration-200">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-200 mb-1">Email</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white transition duration-200">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-200 mb-1">Message</label>
+                                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 text-white transition duration-200"></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-4 py-2 rounded-xl text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition duration-300 neon-glow">
+                                Send Message
+                            </button>
+                        </form>
+                        <!-- Form Submission Message Box -->
+                        <div id="form-message" class="mt-4 hidden p-4 rounded-lg text-center bg-green-900 text-green-300 border border-green-700"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- 9. Footer -->
+    <footer class="bg-black/20 mt-20 border-t border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start space-y-6 md:space-y-0">
+                <!-- Left: Logo & Tagline -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center space-x-3 justify-center md:justify-start">
+                        <!-- Footer Logo Mark (Updated with uploaded image) -->
+                        <img src="uploaded:Screenshot 2025-10-22 062837.png-c8a19ab2-cbbf-4676-8bda-f29215cc8fb5" alt="CreativeSide Logo Mark" class="h-8 w-8 object-contain"/>
+                        <div>
+                            <span class="text-xl font-extrabold tracking-wider text-white">CreativeSide</span>
+                        </div>
+                    </div>
+                    <span class="text-xs tracking-widest uppercase neon-text opacity-70 block mt-1">© 2025 CreativeSide. All rights reserved.</span>
+                </div>
+                
+                <!-- Right: Social Icons -->
+                <div class="flex space-x-6">
+                    <a href="https://www.linkedin.com/in/andilemnikina" target="_blank" class="text-gray-400 hover:text-blue-400 transition duration-200">
+                        <i data-lucide="linkedin" class="h-6 w-6"></i>
+                    </a>
+                    <a href="mailto:andilemnikina17@gmail.com" class="text-gray-400 hover:text-pink-400 transition duration-200">
+                        <i data-lucide="mail" class="h-6 w-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. Floating Chatbot Integration (Bottom Right) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Chatbot Toggle Button -->
+        <button id="chatbot-toggle-button" class="w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl shadow-lg focus:outline-none">
+            <i data-lucide="message-square" class="h-6 w-6"></i>
+        </button>
+
+        <!-- Chatbot Window -->
+        <div id="chatbot-window" class="hidden absolute bottom-16 right-0 w-80 h-96 bg-[#1a1a2e] rounded-xl shadow-2xl glowing-border flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="p-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-t-xl flex justify-between items-center">
+                CreativeSide Bot
+                <button onclick="document.getElementById('chatbot-window').classList.add('hidden')" class="text-white hover:text-gray-200">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            
+            <!-- Chat Body -->
+            <div id="chat-body" class="flex-grow p-4 space-y-3 overflow-y-auto">
+                <!-- Initial Message -->
+                <div class="flex justify-start">
+                    <div class="bg-gray-700 text-white text-sm p-3 rounded-xl rounded-tl-none max-w-[80%]">
+                        Hello! How can I assist your business today? Are you interested in:
+                    </div>
+                </div>
+                
+                <!-- Options -->
+                <div class="flex justify-start">
+                    <div class="space-y-2">
+                        <button class="chatbot-option-btn w-full text-left bg-purple-500/20 text-purple-300 text-sm p-2 rounded-lg hover:bg-purple-500/30 transition duration-150" data-service="VA">
+                            💼 Virtual Assistant Services
+                        </button>
+                        <button class="chatbot-option-btn w-full text-left bg-blue-500/20 text-blue-300 text-sm p-2 rounded-lg hover:bg-blue-500/30 transition duration-150" data-service="AI">
+                            🤖 AI Automation Solutions
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Response container -->
+                <div id="chatbot-response-container" class="space-y-3"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // --- GEMINI API Configuration ---
+        const API_KEY = ""; // Canvas environment provides this
+        const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`;
+        
+        /**
+         * Generic function to call the Gemini API with exponential backoff.
+         * @param {string} prompt The user prompt.
+         * @param {string} systemInstruction The system instruction.
+         * @param {number} maxRetries Maximum number of retries for backoff.
+         * @returns {Promise<{text: string, error: string | null}>}
+         */
+        async function callGeminiApi(prompt, systemInstruction, maxRetries = 3) {
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+            };
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429 && attempt < maxRetries - 1) {
+                        // Rate limit error, retry with exponential backoff
+                        const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+
+                    if (!response.ok) {
+                        const errorBody = await response.json();
+                        throw new Error(`API call failed: ${response.status} - ${errorBody.error?.message || 'Unknown error'}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (!text) {
+                        return { text: null, error: "The AI did not return a valid response." };
+                    }
+
+                    return { text: text, error: null };
+
+                } catch (error) {
+                    if (attempt === maxRetries - 1) {
+                        return { text: null, error: `Failed to connect to AI service: ${error.message}` };
+                    }
+                }
+            }
+            return { text: null, error: "Exceeded maximum retry attempts." };
+        }
+
+        // -------------------------
+        // 1. Mobile Menu Toggle
+        // -------------------------
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // -------------------------
+        // 2. Contact Form Submission
+        // -------------------------
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+        const messageTextarea = document.getElementById('message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // In a real app, send data to a backend endpoint.
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            console.log('Form Submitted:', data);
+
+            formMessage.innerHTML = `<i data-lucide="mail-check" class="h-5 w-5 inline mr-2"></i> Thank you! Your message has been sent. We will be in touch soon.`;
+            formMessage.classList.remove('hidden');
+            
+            lucide.createIcons();
+
+            contactForm.reset();
+
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+        
+        // -------------------------
+        // 3. Chatbot Logic
+        // -------------------------
+        const chatbotToggleButton = document.getElementById('chatbot-toggle-button');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatBody = document.getElementById('chat-body');
+        const chatbotResponseContainer = document.getElementById('chatbot-response-container');
+
+        chatbotToggleButton.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('hidden');
+            if (!chatbotWindow.classList.contains('hidden')) {
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        });
+
+        document.querySelectorAll('.chatbot-option-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const service = this.getAttribute('data-service');
+                let responseText = '';
+
+                if (service === 'VA') {
+                    responseText = `Great! Our Virtual Assistant services cover everything from Calendar Management to Social Media. The best next step is to <a href="https://calendly.com/andilemnikina-consultant-call/30min" target="_blank" class="underline font-semibold text-pink-400">Book a Free Consultation</a> to discuss your exact needs.`;
+                } else if (service === 'AI') {
+                    responseText = `Excellent choice. Our AI Automation solutions can handle workflows, chatbots, and CRM integration. You can also try our **✨ AI Solution Generator** in the 'Services' section. Let's schedule a call to deep dive into your processes: <a href="https://calendly.com/andilemnikina-consultant-call/30min" target="_blank" class="underline font-semibold text-pink-400">Book a Free Consultation</a> or <a href="#contact" onclick="document.getElementById('chatbot-window').classList.add('hidden')" class="underline font-semibold text-pink-400">Contact Us</a>.`;
+                }
+
+                const userChoice = document.createElement('div');
+                userChoice.className = 'flex justify-end';
+                userChoice.innerHTML = `<div class="bg-purple-600 text-white text-sm p-3 rounded-xl rounded-tr-none max-w-[80%]">${this.textContent.trim()}</div>`;
+                chatbotResponseContainer.appendChild(userChoice);
+
+                const botResponse = document.createElement('div');
+                botResponse.className = 'flex justify-start';
+                botResponse.innerHTML = `<div class="bg-gray-700 text-white text-sm p-3 rounded-xl rounded-tl-none max-w-[80%]">${responseText}</div>`;
+                chatbotResponseContainer.appendChild(botResponse);
+
+                document.querySelectorAll('.chatbot-option-btn').forEach(btn => btn.parentElement.remove());
+
+                setTimeout(() => {
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 100);
+            });
+        });
+
+        // ----------------------------------------------------
+        // 4. ✨ AI Content Strategist (Gemini Feature 2 - NEW)
+        // ----------------------------------------------------
+        const contentInput = document.getElementById('content-input');
+        const generateContentBtn = document.getElementById('generate-content-btn');
+        const loadingContent = document.getElementById('loading-content');
+        const contentResult = document.getElementById('content-result');
+
+        contentInput.addEventListener('input', () => {
+            generateContentBtn.disabled = contentInput.value.trim().length < 3;
+        });
+
+        generateContentBtn.addEventListener('click', async () => {
+            const keyword = contentInput.value.trim();
+            if (keyword.length < 3) return;
+
+            // UI State: Loading
+            generateContentBtn.disabled = true;
+            document.getElementById('content-btn-text').textContent = 'Strategizing...';
+            loadingContent.classList.remove('hidden');
+            contentResult.classList.add('hidden');
+            contentResult.innerHTML = '';
+            
+            const systemPrompt = "You are CreativeSide AI, a creative marketing strategist. Analyze the user's keyword and generate 5 unique, engaging social media or blog content ideas (titles or topics) suitable for a Virtual Assistant to execute. Return the output as a clean, markdown numbered list (1., 2., 3., etc.). Do not include any introductory or concluding text, only the list.";
+            
+            const userPrompt = `Generate 5 high-impact content ideas for the keyword: "${keyword}"`;
+
+            const { text, error } = await callGeminiApi(userPrompt, systemPrompt);
+
+            // UI State: Complete
+            generateContentBtn.disabled = false;
+            document.getElementById('content-btn-text').textContent = '✨ Generate 5 Ideas';
+            loadingContent.classList.add('hidden');
+            contentResult.classList.remove('hidden');
+
+            if (error) {
+                contentResult.innerHTML = `<p class="text-red-400">Error: ${error}</p>`;
+            } else {
+                // The AI is instructed to return a numbered list, so we render it directly
+                contentResult.innerHTML = `<p class="font-semibold text-white mb-2">Generated Content Ideas:</p><div class="text-gray-300 whitespace-pre-wrap">${text}</div>`;
+            }
+
+            // Scroll to the result
+            contentResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ----------------------------------------------------
+        // 5. ✨ AI Automation Generator (Gemini Feature 1)
+        // ----------------------------------------------------
+        const automationInput = document.getElementById('automation-input');
+        const generateAutomationBtn = document.getElementById('generate-automation-btn');
+        const loadingAutomation = document.getElementById('loading-automation');
+        const automationResult = document.getElementById('automation-result');
+
+        automationInput.addEventListener('input', () => {
+            generateAutomationBtn.disabled = automationInput.value.trim().length < 10;
+        });
+
+        generateAutomationBtn.addEventListener('click', async () => {
+            const processDescription = automationInput.value.trim();
+            if (processDescription.length < 10) return;
+
+            // UI State: Loading
+            generateAutomationBtn.disabled = true;
+            document.getElementById('btn-text').textContent = 'Analyzing...';
+            loadingAutomation.classList.remove('hidden');
+            automationResult.classList.add('hidden');
+            automationResult.innerHTML = '';
+            
+            const systemPrompt = "You are CreativeSide AI, an expert in AI automation and process analysis. Analyze the user's manual process and provide a detailed, single-paragraph response suitable for a B2B client. The response MUST contain a suggested Automation Workflow name, the core automation steps, and an estimated weekly time saving (e.g., '12 hours/week'). Use markdown for formatting (bold/lists).";
+            
+            const userPrompt = `Analyze the following repetitive business process and suggest a custom AI Automation solution based on a Virtual Assistant framework: "${processDescription}"`;
+
+            const { text, error } = await callGeminiApi(userPrompt, systemPrompt);
+
+            // UI State: Complete
+            generateAutomationBtn.disabled = false;
+            document.getElementById('btn-text').textContent = '✨ Generate Automation Idea';
+            loadingAutomation.classList.add('hidden');
+            automationResult.classList.remove('hidden');
+
+            if (error) {
+                automationResult.innerHTML = `<p class="text-red-400">Error: ${error}</p>`;
+            } else {
+                // Convert simple markdown to HTML (for basic formatting like bold/list)
+                let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+                html = html.replace(/^- /gm, '<li>').replace(/$/gm, '</li>').replace(/<\/li>\n/g, '</li>'); // Basic list
+                // Clean up any stray markdown formatting
+                html = html.replace(/\*/g, '').replace(/_/g, ''); 
+                
+                // Final output display
+                automationResult.innerHTML = `<p class="font-semibold text-white mb-2">Automation Proposal:</p><div class="text-gray-300">${html}</div>`;
+            }
+
+            // Scroll to the result
+            automationResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+
+        // ----------------------------------------------------
+        // 6. ✨ AI Message Assistant (Gemini Feature 3)
+        // ----------------------------------------------------
+        const goalInput = document.getElementById('goal-input');
+        const draftMessageBtn = document.getElementById('draft-message-btn');
+        const loadingDraft = document.getElementById('loading-draft');
+        const draftResultContainer = document.getElementById('draft-result-container');
+        const draftResult = document.getElementById('draft-result');
+        const copyDraftBtn = document.getElementById('copy-draft-btn');
+
+        goalInput.addEventListener('input', () => {
+            draftMessageBtn.disabled = goalInput.value.trim().length < 5;
+            draftResultContainer.classList.add('hidden');
+        });
+
+        draftMessageBtn.addEventListener('click', async () => {
+            const goal = goalInput.value.trim();
+            if (goal.length < 5) return;
+
+            // UI State: Loading
+            draftMessageBtn.disabled = true;
+            document.getElementById('draft-btn-text').textContent = 'Drafting...';
+            loadingDraft.classList.remove('hidden');
+            draftResultContainer.classList.add('hidden');
+
+            const systemPrompt = "You are a Virtual Assistant at CreativeSide. Your task is to take the user's primary goal for a consultation and draft a single, professional, and concise message (2-3 sentences max) suitable for a contact form. Do not include salutations (like 'Dear Team') or sign-offs.";
+            const userPrompt = `Draft a message for a consultation request based on the following goal: "${goal}"`;
+
+            const { text, error } = await callGeminiApi(userPrompt, systemPrompt);
+
+            // UI State: Complete
+            draftMessageBtn.disabled = false;
+            document.getElementById('draft-btn-text').textContent = 'Draft';
+            loadingDraft.classList.add('hidden');
+            
+            if (error) {
+                draftResult.textContent = `Error drafting message. Please try again.`;
+                draftResultContainer.classList.remove('hidden');
+            } else {
+                draftResult.textContent = text;
+                draftResultContainer.classList.remove('hidden');
+            }
+        });
+
+        copyDraftBtn.addEventListener('click', () => {
+            const draftedText = draftResult.textContent;
+            
+            // Check if there is text to copy and if the target is available
+            if (draftedText) {
+                 messageTextarea.value = draftedText;
+                 copyDraftBtn.textContent = 'Copied!';
+                 
+                 // Show temporary success message
+                 const copyMessage = document.createElement('div');
+                 copyMessage.className = 'absolute top-1/2 left-1/2 p-2 bg-green-500 rounded-lg text-xs text-white transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 opacity-0';
+                 copyMessage.textContent = 'Message Copied!';
+                 document.querySelector('#contact-form').parentElement.appendChild(copyMessage);
+
+                 // Trigger visual feedback
+                 setTimeout(() => {
+                    copyMessage.classList.remove('opacity-0');
+                 }, 50);
+
+                 setTimeout(() => {
+                    copyDraftBtn.textContent = 'Copy';
+                    copyMessage.remove();
+                 }, 1500);
+            }
+        });
+
+        // -------------------------
+        // 7. Subtle Scroll Animation (using Intersection Observer)
+        // -------------------------
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                }
+            });
+        }, {
+            threshold: 0.1, // Trigger when 10% of the item is visible
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('section > *').forEach(el => {
+            // Apply initial hidden/translated state to elements
+            if (el.tagName !== 'H2' && el.tagName !== 'DIV') return;
+            el.classList.add('opacity-0', 'translate-y-4', 'transition', 'duration-700', 'ease-out');
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
